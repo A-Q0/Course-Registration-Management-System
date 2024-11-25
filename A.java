@@ -1,2 +1,3 @@
-package PACKAGE_NAME;public class A {
+package PACKAGE_NAME; //اسم البكج اللي عندك
+public class A {
 }
