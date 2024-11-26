@@ -111,4 +111,32 @@ public class LinkedList {
         }
         System.out.println("Student not found.");
     }
+        public int countStudents() {
+        int count = 0;
+        Node current = head;
+        while (current != null) {
+            if (current.Status.equals("active")) {
+                count++;
+            }
+            current = current.next;
+        }
+        return count;
+    }
+    public void enrollStudents() {
+        int activeCount = countStudents();
+        
+        Node current = head;
+        while (current != null && activeCount < 30) {
+            if (current.Status.equals("waiting")) {
+                //link with the linked list
+                current.Status = "active"; 
+                activeCount++;
+            }
+            current = current.next;
+        }
+
+        if (activeCount >= 30) {
+            System.out.println("Registered list is full.");
+        } else 
+            System.out.println("Enrollment complete, the number of active student is: " + activeCount); } 
 }
